@@ -128,19 +128,89 @@ public class Song {
         //
     }
 
-    public boolean removeTag(String tag){
+    public boolean removeTag(String tag) {
         // todo: ADD removeTag() LOGIC
+        if (tag == null) {
+            throw new IllegalArgumentException("tag cannot be null");
+        }
 
+        //binary search for index
+        int start = 0;
+        int end = tagCount - 1;
+        int index = -1;
+
+        while (start <= end) {
+            int mid = start + (end - start) / 2;
+            int cmp = tag.compareTo(tags[mid]);
+
+            if (cmp == 0) {
+                index = mid;
+                break;
+            } else if (cmp < 0) {
+                end = mid - 1;
+            } else {
+                start = mid - 1;
+            }
+            if (index == -1) {
+                return false;
+            }
+
+            for (int i = index; i < tags.length; i++) {
+                tags[i] = tags[i + 1];
+            }
+            tagCount--;
+        }
+        return true;
     }
+
+
 
     public boolean containsTag(String tag){
         // todo: ADD containsTag() LOGIC
-        // Should implement binary search
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (tag == null) {
+            throw new IllegalArgumentException("tag cannot be null");
+        }
+
+        int start = 0;
+        int finish = tagCount - 1;
+        tag = tag.toLowerCase();
+
+        while (start <= finish) {
+            int mid = (start + finish) / 2;
+            int cmp = tag.compareTo(tags[mid]);
+
+            if (cmp == 0) {
+                return true;
+            }else if (cmp < 0) {
+                finish  = mid + 1;
+            } else {
+                finish = mid - 1;
+            }
+        }
+        return false;
     }
 
     public String format(){
         // todo: ADD format() LOGIC
-        throw new UnsupportedOperationException("Not implemented yet");
+        StringBuilder sb = new StringBuilder();
+        sb.append("Title: ").append(this.title).append("\n");
+        sb.append("Artist: ").append(this.artist).append("\n");
+        sb.append("Album: ").append(this.album).append("\n");
+        sb.append("Rating: ").append(this.rating).append("\n");
+        sb.append("Genre: ").append(this.genre).append("\n");
+        sb.append("Tags: ");
+
+        if(tagCount == 0) {
+            sb.append("None");
+        }  else {
+            for (int i = 0; i < tagCount; i++) {
+                sb.append(tags[i]);
+                if(i != tagCount - 1) {
+                    sb.append(", ");
+                }
+            }
+        }
+        return sb.toString();
     }
-}
+
+
