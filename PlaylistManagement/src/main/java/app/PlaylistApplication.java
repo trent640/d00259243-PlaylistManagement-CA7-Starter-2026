@@ -1,6 +1,6 @@
 package app;
 
-package business;
+import business.Song;
 import utils.SongFileUtils;
 import utils.SongUtils;
 
@@ -43,7 +43,7 @@ public class PlaylistApplication {
                     break;
                 case "3":
                     // Student B: sort by number of tags and display the playlist.
-                    songUtils.sortSongsByNumTags(songs);
+                    SongUtils.sortSongsByNumTags(songs);
                     for (Song song: songs){
                         System.out.println(song.format());
                     }

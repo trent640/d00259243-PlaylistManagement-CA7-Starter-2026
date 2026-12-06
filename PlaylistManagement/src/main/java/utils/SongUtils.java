@@ -1,5 +1,4 @@
 package utils;
-package business;
 import java.util.Scanner;
 
 import business.Song;
@@ -69,13 +68,13 @@ public class SongUtils {
         if (songs == null || songs.length == 0){
             return null;
         }
-        Song mostpopular = songs[0];
+        Song mostPopular = songs[0];
         for (int i = 1; i < songs.length; i++) {
             if (songs[i]!= null && songs[i].getRating() > mostPopular.getRating()) {
-                mostpopular = songs[i];
+                mostPopular = songs[i];
             }
         }
-        return mostpopular;
+        return mostPopular;
     }
 
     public static void sortSongsBySongTitle(Song [] songs){
@@ -98,7 +97,7 @@ public class SongUtils {
             int maxIndex = i;
 
             for (int j = i + 1; j < songs.length; j++) {
-                if (songs[j].getTagCount() > songs[maxIndex].getTagsCount()) {
+                if (songs[j].getTagCount() > songs[maxIndex].getTagCount()) {
                     maxIndex = j;
                 }
             }
@@ -137,7 +136,7 @@ public class SongUtils {
 
             if (count > 0 && count >= highestCount) {
                 highestCount = count;
-                mostCommon = candidate
+                mostCommon = candidate;
             }
         }
 

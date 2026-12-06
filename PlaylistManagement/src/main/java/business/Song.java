@@ -1,3 +1,5 @@
+package business;
+
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -7,7 +9,7 @@ public class Song {
     private String album;
     private double rating;
     private String genre;
-    private String [] tags;
+    private String[] tags;
     private int tagCount;
 
     public Song(String title, String artist, String album, double rating, String genre, String[] tags) {
@@ -100,7 +102,7 @@ public class Song {
                 '}';
     }
 
-    public boolean addTag(String tag){
+    public boolean addTag(String tag) {
         // todo: ADD addTag() LOGIC
         if (tag == null) {
             throw new NullPointerException("tag cannot be null");
@@ -114,13 +116,13 @@ public class Song {
         String[] newTags = new String[tagCount + 1];
         int i = 0;
         while (i < tagCount && tags[i].compareToIgnoreCase(tag) < 0) {
-            newTags[i ] = tags[i];
+            newTags[i] = tags[i];
             i++;
         }
         //Insert tag
-        newTags[i ] = tag;
+        newTags[i] = tag;
 
-        for (int j = i; j< tagCount; j++) {
+        for (int j = i; j < tagCount; j++) {
             newTags[j + 1] = tags[j];
         }
 
@@ -130,8 +132,6 @@ public class Song {
     }
 
 
-
-
     public boolean removeTag(String tag) {
         // todo: ADD removeTag() LOGIC
         if (tag == null) {
@@ -139,14 +139,14 @@ public class Song {
         }
 
         int index = -1;
-        for (int i = 0; i< tagCount; i++){
+        for (int i = 0; i < tagCount; i++) {
             if (tags[i].equalsIgnoreCase(tag)) {
                 index = i;
                 break;
             }
         }
 
-        if (index == -1){
+        if (index == -1) {
             return false;
         }
 
@@ -166,8 +166,7 @@ public class Song {
     }
 
 
-
-    public boolean containsTag(String tag){
+    public boolean containsTag(String tag) {
         // todo: ADD containsTag() LOGIC
         if (tag == null) {
             throw new IllegalArgumentException("tag cannot be null");
@@ -183,8 +182,8 @@ public class Song {
 
             if (compare == 0) {
                 return true;
-            }else if (compare < 0) {
-                low  = mid + 1;
+            } else if (compare < 0) {
+                low = mid + 1;
             } else {
                 high = mid - 1;
             }
@@ -192,27 +191,27 @@ public class Song {
         return false;
     }
 
-    public String format(){
+    public String format() {
         // todo: ADD format() LOGIC
-        StringBuilder sb = new StringBuilder();
-        sb.append("Title: ").append(this.title).append("\n");
-        sb.append("Artist: ").append(this.artist).append("\n");
-        sb.append("Album: ").append(this.album).append("\n");
-        sb.append("Rating: ").append(this.rating).append("\n");
-        sb.append("Genre: ").append(this.genre).append("\n");
-        sb.append("Tags: ");
+        String output = "Title: " + title
+                + " | Artist: " + artist
+                + " | Album: " + album
+                + " | Rating: " + rating
+                +" | Genre: " + genre
+                +" | Tags: ";
 
-        if(tagCount == 0) {
-            sb.append("None");
-        }  else {
+        if (tagCount == 0) {
+            output = output + "non3";
+        } else {
             for (int i = 0; i < tagCount; i++) {
-                sb.append(tags[i]);
-                if(i != tagCount - 1) {
-                    sb.append(", ");
+                if (i > 0) {
+                output = output + ", ";
                 }
+                output = output + tags[i];
             }
         }
-        return sb.toString();
+        return output;
     }
+}
 
 
