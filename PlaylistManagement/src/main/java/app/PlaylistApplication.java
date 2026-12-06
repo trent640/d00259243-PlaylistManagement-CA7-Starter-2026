@@ -2,10 +2,9 @@ package app;
 
 package business;
 import utils.SongFileUtils;
+import utils.SongUtils;
 
 import java.util.Scanner;
-
-import static utils.SongUtils.*;
 
 /**
  * Playlist management console application.
@@ -31,41 +30,89 @@ public class PlaylistApplication {
             switch (choice) {
                 case "1":
                     // Student A: display all songs using Song.format().
-                    Song.format(songs);
+                    for (Song song : songs){
+                        System.out.println(song.format());
+                    }
                     break;
                 case "2":
                     // Student B: sort by song title and display the playlist.
-                    sortSongsBySongTitle(songs);
+                    SongUtils.sortSongsBySongTitle(songs);
+                    for (Song song : songs) {
+                        System.out.println(song.format());
+                    }
                     break;
                 case "3":
                     // Student B: sort by number of tags and display the playlist.
-                    sortSongsByNumTags(songs);
+                    songUtils.sortSongsByNumTags(songs);
+                    for (Song song: songs){
+                        System.out.println(song.format());
+                    }
                     break;
                 case "4":
                     // Student A: search for songs with a specified tag and display matches.
-                    searchByTag(songs);
+                    System.out.print("Enter tag: ");
+                    String tagToSearch = input.nextLine();
+                    Song[] tagMatches = SongUtils.searchByTag(songs, tagToSearch);
+                    if (tagMatches.length == 0) {
+                        System.out.println("No songs found with that tag.");
+                    } else {
+                        for (Song song : tagMatches) {
+                            System.out.println(song.format());
+                        }
+                    }
                     break;
                 case "5":
                     // Student B: sort by title before searching for a song by title.
-                    sortSongsBySongTitle(songs);
-                    searchBySongTitle(songs);
+                    SongUtils.sortSongsBySongTitle(songs);
+                    System.out.print("Enter song title: ");
+                    String titleToFind = input.nextLine();
+                    Song foundSong = SongUtils.searchBySongTitle(songs, titleToFind);
+                    System.out.println(foundSong == null ? "Song not found." : foundSong.format());
                     break;
                 case "6":
                     // Student A: select a song and add a tag.
-                    searchBySongTitle(songs);
-                    addTag(songs);
+                    SongUtils.sortSongsBySongTitle(songs);
+                    System.out.print("Enter song title: ");
+                    String addTitle = input.nextLine();
+                    Song songToAddTag = SongUtils.searchBySongTitle(songs, addTitle);
+                    if (songToAddTag == null) {
+                        System.out.println("Song not found.");
+                    } else {
+                        System.out.print("Enter tag to add: ");
+                        String newTag = input.nextLine();
+                        System.out.println(songToAddTag.addTag(newTag)
+                                ? "Tag added."
+                                : "Tag not added (duplicate or invalid).");
+                    }
                     break;
                 case "7":
                     // Student B: select a song and remove a tag.
-                    searchBySongTitle(songs);
-                    addTag(songs);
+                    SongUtils.sortSongsBySongTitle(songs);
+                    System.out.print("Enter song title: ");
+                    String removeTitle = input.nextLine();
+                    Song songToRemoveTag = SongUtils.searchBySongTitle(songs, removeTitle);
+                    if (songToRemoveTag == null) {
+                        System.out.println("Song not found.");
+                    } else {
+                        System.out.print("Enter tag to remove: ");
+                        String oldTag = input.nextLine();
+                        System.out.println(songToRemoveTag.removeTag(oldTag)
+                                ? "Tag removed."
+                                : "Tag not found.");
+                    }
                     break;
                 case "8":
                     // Student A: find and display the most popular song.
-
+                    Song popular = SongUtils.findMostPopular(songs);
+                    System.out.println(popular == null ? "No songs available." : popular.format());
                     break;
                 case "9":
                     // Student B: supply candidate tags and find the most common tag.
+                    String[] candidateTags = {"pop", "rock", "drums", "synths", "80s", "danceable"};
+                    String commonTag = SongUtils.findMostCommonTag(songs, candidateTags);
+                    System.out.println(commonTag == null
+                            ? "No candidate tag found."
+                            : "Most common tag: " + commonTag);
                     break;
                 case "0":
                     running = false;
@@ -97,33 +144,3 @@ public class PlaylistApplication {
 }
 
 
-private static void searchByTag(Song[] songs) {
-    System.out.print("Enter tag to search: ");
-    String tag = keyboard.nextLine();
-
-    Song[] results = SongUtils.searchByTag(songs, tag);
-
-    if (results.length == 0) {
-        System.out.println("No songs found with that tag.");
-    } else {
-        for (Song s : results) {
-            System.out.println(s.format());
-        }
-    }
-}
-
-private static void searchByTitle(Song[] songs) {
-    SongUtils.sortSongsBySongTitle(songs);
-
-    System.out.print("Enter song title: ");
-    String title = keyboard.nextLine();
-
-    Song found = SongUtils.searchBySongTitle(songs, title);
-
-    if (found == null) {
-        System.out.println("Song not found.");
-    } else {
-        System.out.println(found.format());
-    }
-}
-}
