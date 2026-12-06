@@ -1,5 +1,3 @@
-package business;
-
 import java.util.Arrays;
 import java.util.Objects;
 
@@ -108,25 +106,31 @@ public class Song {
             throw new NullPointerException("tag cannot be null");
         }
 
-        //check capacity(optional)
-        if (tagCount == tags.length) {
+
+        if (containsTag(tag)) {
             return false;
         }
-        //find correct index to insert(sorted order)
-        int i = tagCount - 1;
-        while (i > 0 && containsTag(tags[i], tags) > 0) {
-            tags[i + 1] = tags[i];
-            i--;
+
+        String[] newTags = new String[tagCount + 1];
+        int i = 0;
+        while (i < tagCount && tags[i].compareToIgnoreCase(tag) < 0) {
+            newTags[i ] = tags[i];
+            i++;
         }
         //Insert tag
-        tags[i + 1] = tag;
+        newTags[i ] = tag;
+
+        for (int j = i; j< tagCount; j++) {
+            newTags[j + 1] = tags[j];
+        }
+
+        tags = newTags;
         tagCount++;
-
-        return false;
+        return true;
     }
 
-        //
-    }
+
+
 
     public boolean removeTag(String tag) {
         // todo: ADD removeTag() LOGIC
@@ -134,32 +138,30 @@ public class Song {
             throw new IllegalArgumentException("tag cannot be null");
         }
 
-        //binary search for index
-        int start = 0;
-        int end = tagCount - 1;
         int index = -1;
-
-        while (start <= end) {
-            int mid = start + (end - start) / 2;
-            int cmp = tag.compareTo(tags[mid]);
-
-            if (cmp == 0) {
-                index = mid;
+        for (int i = 0; i< tagCount; i++){
+            if (tags[i].equalsIgnoreCase(tag)) {
+                index = i;
                 break;
-            } else if (cmp < 0) {
-                end = mid - 1;
-            } else {
-                start = mid - 1;
             }
-            if (index == -1) {
-                return false;
-            }
-
-            for (int i = index; i < tags.length; i++) {
-                tags[i] = tags[i + 1];
-            }
-            tagCount--;
         }
+
+        if (index == -1){
+            return false;
+        }
+
+        String[] newTags = new String[tagCount - 1];
+        int j = 0;
+        for (int i = 0; i < tagCount; i++) {
+            if (i != index) {
+                newTags[j] = tags[i];
+                j++;
+            }
+        }
+
+
+        tags = newTags;
+        tagCount--;
         return true;
     }
 
@@ -171,20 +173,20 @@ public class Song {
             throw new IllegalArgumentException("tag cannot be null");
         }
 
-        int start = 0;
-        int finish = tagCount - 1;
-        tag = tag.toLowerCase();
+        int low = 0;
+        int high = tagCount - 1;
 
-        while (start <= finish) {
-            int mid = (start + finish) / 2;
-            int cmp = tag.compareTo(tags[mid]);
 
-            if (cmp == 0) {
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            int compare = tags[mid].compareToIgnoreCase(tag);
+
+            if (compare == 0) {
                 return true;
-            }else if (cmp < 0) {
-                finish  = mid + 1;
+            }else if (compare < 0) {
+                low  = mid + 1;
             } else {
-                finish = mid - 1;
+                high = mid - 1;
             }
         }
         return false;

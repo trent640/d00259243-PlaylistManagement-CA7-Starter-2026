@@ -1,6 +1,6 @@
 package app;
 
-import business.Song;
+package business;
 import utils.SongFileUtils;
 
 import java.util.Scanner;
