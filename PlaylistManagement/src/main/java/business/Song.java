@@ -104,18 +104,33 @@ public class Song {
 
     public boolean addTag(String tag){
         // todo: ADD addTag() LOGIC
-        // Should implement APPROPRIATE insert action
-        // Question to ask yourself: Which is more appropriate here - overwrite or shift?
-        // Reminder: Do not allow duplicate tags to be added!
-        // Reminder: Make sure you insert in SORTED ORDER!
-        throw new UnsupportedOperationException("Not implemented yet");
+        if (tag == null) {
+            throw new NullPointerException("tag cannot be null");
+        }
+
+        //check capacity(optional)
+        if (tagCount == tags.length) {
+            return false;
+        }
+        //find correct index to insert(sorted order)
+        int i = tagCount - 1;
+        while (i > 0 && containsTag(tags[i], tags) > 0) {
+            tags[i + 1] = tags[i];
+            i--;
+        }
+        //Insert tag
+        tags[i + 1] = tag;
+        tagCount++;
+
+        return false;
+    }
+
+        //
     }
 
     public boolean removeTag(String tag){
         // todo: ADD removeTag() LOGIC
-        // Should implement APPROPRIATE delete action
-        // Question to ask yourself: Which is more appropriate here - overwrite or shift?
-        throw new UnsupportedOperationException("Not implemented yet");
+
     }
 
     public boolean containsTag(String tag){
