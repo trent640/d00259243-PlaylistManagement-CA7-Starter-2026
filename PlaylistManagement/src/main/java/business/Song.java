@@ -101,7 +101,14 @@ public class Song {
                 ", tagCount=" + tagCount +
                 '}';
     }
-
+    /**
+     * Adds a tag to this object if it is not already present.
+     * Tags are maintained in case-insensitive sorted order.
+     *
+     * @param tag the tag to add
+     * @return {@code true} if the tag was added; {@code false} if an equivalent tag already exists
+     * @throws NullPointerException if {@code tag} is {@code null}
+     */
     public boolean addTag(String tag) {
         // todo: ADD addTag() LOGIC
         if (tag == null) {
@@ -131,7 +138,13 @@ public class Song {
         return true;
     }
 
-
+    /**
+     * Removes the specified tag from this object using a case-insensitive comparison.
+     *
+     * @param tag the tag to remove
+     * @return {@code true} if the tag was found and removed; {@code false} otherwise
+     * @throws IllegalArgumentException if {@code tag} is {@code null}
+     */
     public boolean removeTag(String tag) {
         // todo: ADD removeTag() LOGIC
         if (tag == null) {
@@ -165,7 +178,14 @@ public class Song {
         return true;
     }
 
-
+    /**
+     * Checks whether the specified tag is present using a case-insensitive binary search.
+     * This method assumes that the tags are maintained in case-insensitive sorted order.
+     *
+     * @param tag the tag to search for
+     * @return {@code true} if the tag is present; {@code false} otherwise
+     * @throws IllegalArgumentException if {@code tag} is {@code null}
+     */
     public boolean containsTag(String tag) {
         // todo: ADD containsTag() LOGIC
         if (tag == null) {
@@ -190,7 +210,14 @@ public class Song {
         }
         return false;
     }
-
+    /**
+     * Returns a formatted string representation of this object, including its title,
+     * artist, album, rating, genre, and tags.
+     * Tags are separated by commas. If no tags are present, the tags portion is
+     * represented as {@code "non3"}.
+     *
+     * @return a formatted string representation of this object
+     */
     public String format() {
         // todo: ADD format() LOGIC
         String output = "Title: " + title

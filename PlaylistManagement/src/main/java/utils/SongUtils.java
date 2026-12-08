@@ -8,9 +8,15 @@ import business.Song;
  * @author michelle
  */
 public class SongUtils {
+
     /**
-     * Returns every song containing the requested tag (case-insensitive).
-     * Use a linear scan and Song.containsTag(); return an empty array if none match.
+     * Returns an array of songs that contain the specified tag (case-insensitive).
+     * If the input array or tag is {@code null}, an empty array is returned.
+     * Null elements within the input array are ignored.
+     *
+     * @param songs the array of songs to search (may be {@code null})
+     * @param tag   the tag to search for (may be {@code null})
+     * @return an array of songs containing the tag; empty if none found or inputs are null
      */
     public static Song[] searchByTag(Song[] songs, String tag) {
         // todo: ADD searchByTag() LOGIC
@@ -38,6 +44,10 @@ public class SongUtils {
     /**
      * Binary-searches a song array already sorted by title (case-insensitive).
      * Returns the matching Song, or null if not found.
+     *
+     * @param songs     the array of songs to search (must be sorted by title, case-insensitive)
+     * @param songTitle the title to search for
+     * @return the matching Song, or {@code null} if not found or if inputs are {@code null}
      */
     public static Song searchBySongTitle(Song [] songs, String songTitle){
         // todo: ADD searchBySongTitle() LOGIC
@@ -63,6 +73,14 @@ public class SongUtils {
         return null;
     }
 
+    /**
+     * Finds the song with the highest rating in the given array.
+     * If the array is {@code null} or empty, returns {@code null}.
+     * Null elements within the array are ignored.
+     *
+     * @param songs the array of songs to search (may be {@code null})
+     * @return the song with the highest rating, or {@code null} if no valid songs exist
+     */
     public static Song findMostPopular(Song [] songs){
         // todo: ADD findMostPopular() LOGIC
         if (songs == null || songs.length == 0){
@@ -77,6 +95,13 @@ public class SongUtils {
         return mostPopular;
     }
 
+    /**
+     * Sorts the given array of songs by title in case-insensitive ascending order.
+     * Uses bubble sort. The array is sorted in place.
+     * If the array is {@code null}, the method does nothing.
+     *
+     * @param songs the array of songs to sort (may be {@code null})
+     */
     public static void sortSongsBySongTitle(Song [] songs){
         // todo: ADD sortSongsBySongTitle() LOGIC
         for (int i = 0; i < songs.length - 1 ; i++) {
@@ -91,6 +116,13 @@ public class SongUtils {
         }
     }
 
+    /**
+     * Sorts the given array of songs by the number of tags in descending order
+     * (songs with more tags come first). Uses selection sort. The array is sorted in place.
+     * If the array is {@code null}, the method does nothing.
+     *
+     * @param songs the array of songs to sort (may be {@code null})
+     */
     public static void sortSongsByNumTags(Song [] songs){
         // todo: ADD sortSongsByNumTags() LOGIC
         for (int i = 0; i < songs.length - 1; i++) {
@@ -110,8 +142,16 @@ public class SongUtils {
     }
 
     /**
-     * Returns the most frequently occurring candidate tag across the songs.
-     * Ignore case; break ties in favour of the LAST candidate; return null if none match.
+     * Finds the most common tag among the given candidate tags, based on how many songs
+     * in the array contain that tag (case-insensitive). If multiple tags have the same
+     * highest count, the last one encountered in {@code candidateTags} is returned.
+     * Null elements in {@code candidateTags} are ignored.
+     * If {@code songs} or {@code candidateTags} is {@code null}, returns {@code null}.
+     * If no candidate tag appears in any song, returns {@code null}.
+     *
+     * @param songs         the array of songs to search (may be {@code null})
+     * @param candidateTags the tags to consider as candidates (may be {@code null})
+     * @return the most common tag, or {@code null} if none found or inputs are invalid
      */
     public static String findMostCommonTag(Song [] songs, String[] candidateTags) {
         // todo: ADD findMostCommonTag() LOGIC
